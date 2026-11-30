@@ -19,7 +19,7 @@ bazel_dep(name = "abseil-cpp", version = "20250814.2")
 bazel_dep(name = "intellij_aspect_sdk")
 git_override(
     module_name = "intellij_aspect_sdk",
-    commit = "c1ee5028efdc090f1265006641836aeee376815e",
+    commit = "05bd3642761eb0a3958e6e1059d7d38d69605236",
     remote = "https://github.com/JetBrains/intellij-aspect.git",
 )
 
