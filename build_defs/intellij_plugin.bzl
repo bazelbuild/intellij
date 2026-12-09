@@ -319,7 +319,6 @@ def intellij_plugin(name, deps, plugin_xml, optional_plugin_xmls = [], jar_name 
                 "zip -q -d $@ " + " ".join(DELETE_ENTRIES) + " || true ",
             ]),
             message = "Applying workarounds to plugin jar",
-            **testonly_kwargs
         )
 
     jar_target_name = name + "_intellij_plugin_jar"
