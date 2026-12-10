@@ -50,6 +50,7 @@ DEPS = [
     "malloc",  # From cc_binary rules
     "_java_toolchain",  # From java rules
     "deps",
+    "implementation_deps",  # From cc_library, objc_library and swift_library rules
     "jars",  # from java_import rules
     "exports",
     "java_lib",  # From old proto_library rules
@@ -435,6 +436,15 @@ def collect_cpp_info(target, ctx, semantics, ide_info, ide_info_file, output_gro
     target_copts = _do_starlark_string_expansion(ctx, "copt", target_copts)
 
     compilation_context = target[CcInfo].compilation_context
+    impl_deps = getattr(ctx.rule.attr, "implementation_deps", [])
+    if impl_deps:
+        compilation_context = cc_common.merge_compilation_contexts(
+            compilation_contexts = [compilation_context] + [
+                dep[CcInfo].compilation_context
+                for dep in impl_deps
+                if CcInfo in dep
+            ],
+        )
 
     c_info = struct_omit_none(
         header = headers,

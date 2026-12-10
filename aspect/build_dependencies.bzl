@@ -446,8 +446,18 @@ def _get_followed_cc_dependency_info(rule):
             return cc_toolchain_target[DependenciesInfo]
     return _get_followed_cc_toolchain_dependency_info(rule)
 
-def _collect_own_and_dependency_cc_info(target, dependency_info, test_mode):
+def _collect_own_and_dependency_cc_info(target, rule, dependency_info, test_mode):
     compilation_context = target[CcInfo].compilation_context
+    if compilation_context:
+        impl_deps = getattr(rule.attr, "implementation_deps", [])
+        if impl_deps:
+            compilation_context = cc_common.merge_compilation_contexts(
+                compilation_contexts = [compilation_context] + [
+                    dep[CcInfo].compilation_context
+                    for dep in impl_deps
+                    if CcInfo in dep
+                ],
+            )
     cc_toolchain_info = None
     test_mode_cc_src_deps = depset()
     if dependency_info:
@@ -565,7 +575,7 @@ def _collect_java_dependencies_core_impl(
 def _collect_cc_dependencies_core_impl(target, ctx, test_mode):
     dependency_info = _get_followed_cc_dependency_info(ctx.rule)
 
-    cc_info = _collect_own_and_dependency_cc_info(target, dependency_info, test_mode)
+    cc_info = _collect_own_and_dependency_cc_info(target, ctx.rule, dependency_info, test_mode)
 
     return create_dependencies_info(
         cc_info = cc_info.compilation_info,
@@ -739,6 +749,7 @@ def _output_relative_path(path):
 #      all rules.
 FOLLOW_JAVA_ATTRIBUTES_BY_RULE_KIND = [
     ("deps", []),
+    ("implementation_deps", []),
     ("exports", []),
     ("srcs", []),
     ("_junit", []),

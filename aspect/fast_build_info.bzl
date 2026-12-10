@@ -12,7 +12,7 @@ load(
     "stringify_label",
 )
 
-_DEP_ATTRS = ["deps", "exports", "runtime_deps", "_java_toolchain"]
+_DEP_ATTRS = ["deps", "implementation_deps", "exports", "runtime_deps", "_java_toolchain"]
 
 def _get_android_ide_info(target):
     if hasattr(android_common, "AndroidIdeInfo") and android_common.AndroidIdeInfo in target:
