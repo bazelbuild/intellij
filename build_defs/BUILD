@@ -17,6 +17,7 @@ py_binary(
     srcs = ["merge_xml.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -24,6 +25,7 @@ py_binary(
     srcs = ["stamp_plugin_xml.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -31,6 +33,7 @@ py_binary(
     srcs = ["api_version_txt.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -38,6 +41,7 @@ py_binary(
     srcs = ["append_optional_xml_elements.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -45,6 +49,7 @@ py_binary(
     srcs = ["package_meta_inf_files.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -52,4 +57,5 @@ py_binary(
     srcs = ["zip_plugin_files.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )

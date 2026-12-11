@@ -12,6 +12,7 @@ py_binary(
     srcs = ["simple.py"],
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -20,6 +21,7 @@ py_binary(
     main = "simple.py",
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -33,6 +35,7 @@ py_binary(
     main = "simple.py",
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 py_binary(
@@ -45,6 +48,7 @@ py_binary(
     main = "simple.py",
     python_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 genrule(

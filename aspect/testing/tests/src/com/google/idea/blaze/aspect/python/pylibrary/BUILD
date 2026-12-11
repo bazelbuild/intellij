@@ -12,6 +12,7 @@ py_library(
     srcs = ["simple.py"],
     srcs_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 intellij_aspect_test_fixture(

@@ -13,6 +13,7 @@ py_test(
     python_version = "PY3",
     srcs_version = "PY3",
     strict_deps = False,
+    type_checking = False,
 )
 
 intellij_aspect_test_fixture(
