@@ -28,17 +28,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Free Disk Space
-        uses: jlumbroso/free-disk-space@v2.0.0
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
         with:
           tool-cache: false
           android: false
           large-packages: false
 
       - name: Setup Bazel
-        uses: bazel-contrib/setup-bazel@0.19.1
+        uses: bazel-contrib/setup-bazel@104e3eea9447cdaa4b00d0fb46191a3985d26ab3 # 0.19.1
         with:
           bazelisk-cache: true
           disk-cache: false
@@ -72,7 +72,7 @@ jobs:
           MATRIX_PRODUCT: ${{ matrix.product }}
 
       - name: Upload Plugin Zip
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.product }}
           path: "out/*.zip"
@@ -80,7 +80,8 @@ jobs:
 
   gh-release:
     permissions:
-      contents: write
+      contents: read
+      id-token: write
       actions: read
 
     needs: build
@@ -89,24 +90,79 @@ jobs:
 
     steps:
       - name: Download Plugin Zips
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: clion-oss-*
           merge-multiple: true
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v3
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
-          files: "*.zip"
-          # if EAP is true -> "<version>-eap"; else -> "<version>"
-          tag_name: ${{ inputs.eap && format('{0}-eap', inputs.version) || inputs.version }}
-          # if EAP is true -> "CLwB-EAP Release <version>"; else -> "CLwB Release <version>"
-          name: ${{ inputs.eap && format('CLwB-EAP Release {0}', inputs.version) || format('CLwB Release {0}', inputs.version) }}
-          draft: false
-          prerelease: ${{ inputs.eap }}
-          generate_release_notes: true
+          workload_identity_provider: 'projects/305452601764/locations/global/workloadIdentityPools/builders/providers/github'
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+
+      - name: Clean up prior staged artifacts in OSS Exit Gate repository
+        run: |
+          set -euo pipefail
+          EXISTING_PKGS="$(gcloud artifacts packages list \
+            --project=oss-exit-gate-prod \
+            --location=us \
+            --repository=intellij--githubreleases \
+            --format='value(name)' 2>/dev/null || true)"
+          for pkg in ${EXISTING_PKGS}; do
+            gcloud artifacts packages delete "${pkg}" \
+              --project=oss-exit-gate-prod \
+              --location=us \
+              --repository=intellij--githubreleases \
+              --quiet || true
+          done
+
+      - name: Stage release artifacts and trigger OSS Exit Gate
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.eap && format('{0}-eap', inputs.version) || inputs.version }}
+          RELEASE_NAME: ${{ inputs.eap && format('CLwB-EAP Release {0}', inputs.version) || format('CLwB Release {0}', inputs.version) }}
+          IS_LATEST: true
+          IS_DRAFT: false
+          IS_PRERELEASE: ${{ inputs.eap }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          STAGE_DIR="$(mktemp -d "${RUNNER_TEMP}/exit-gate-stage.XXXXXX")"
+          trap 'rm -rf "${STAGE_DIR}"' EXIT
+          cp *.zip "${STAGE_DIR}/"
+          PKG_VERSION="$(printf '%s' "${RELEASE_TAG#v}" | tr '[:upper:]/+' '[:lower:]--' | sed 's/^[^a-z0-9]*//; s/[^a-z0-9._-]/-/g; s/[^a-z0-9]*$//')"
+          PKG_VERSION="${PKG_VERSION:-0.0.0}"
+          gcloud artifacts generic upload \
+            --project=oss-exit-gate-prod \
+            --repository=intellij--githubreleases \
+            --location=us \
+            --package=intellij \
+            --version="${PKG_VERSION}" \
+            --source-directory="${STAGE_DIR}"
+          python3 - <<'PY' > manifest.json
+          import json, os
+          is_draft = os.environ['IS_DRAFT'].lower() == 'true'
+          is_pre = os.environ['IS_PRERELEASE'].lower() == 'true'
+          is_latest = False if (is_draft or is_pre) else (os.environ['IS_LATEST'].lower() == 'true')
+          manifest = {
+              'publish_all': True,
+              'registry_config': {
+                  'github_releases': {
+                      'name': os.environ['RELEASE_NAME'],
+                      'tag': os.environ['RELEASE_TAG'],
+                      'is_latest': is_latest,
+                      'is_draft': is_draft,
+                      'is_prerelease': is_pre,
+                  }
+              }
+          }
+          print(json.dumps(manifest, indent=2))
+          PY
+          gcloud storage cp manifest.json \
+            "gs://oss-exit-gate-prod-projects-bucket/intellij/githubreleases/manifests/manifest-${RUN_ID}-${RUN_ATTEMPT}.json"
 
   jb-release:
     permissions:
@@ -119,7 +175,7 @@ jobs:
 
     steps:
       - name: Download Plugin Zips
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: clion-oss-*
           merge-multiple: true
