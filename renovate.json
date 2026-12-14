@@ -4,5 +4,11 @@
     "config:recommended"
   ],
   "ignorePaths": ["testing/test_deps/**"],
-  "ignoreDeps": ["org.jetbrains.kotlin:kotlin-stdlib"]
+  "ignoreDeps": ["org.jetbrains.kotlin:kotlin-stdlib"],
+  "packageRules": [
+    {
+      "matchDatasources": ["maven"],
+      "allowedVersions": "!/-jdk5$/"
+    }
+  ]
 }
