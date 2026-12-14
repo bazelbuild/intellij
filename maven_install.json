@@ -20,10 +20,10 @@
     "net.java.dev.jna:jna-platform": -561312286,
     "org.hamcrest:hamcrest-core": 477294799,
     "org.jetbrains.kotlin:kotlin-stdlib": 52847824,
-    "org.jetbrains.kotlinx:kotlinx-serialization-json": -2058497106,
+    "org.jetbrains.kotlinx:kotlinx-serialization-json": 439518831,
     "org.jetbrains.pty4j:pty4j": 542014819,
     "org.jetbrains:annotations": 989775437,
-    "org.mockito:mockito-core": -466787559,
+    "org.mockito:mockito-core": 2031228378,
     "org.objenesis:objenesis": 1428435025,
     "org.opentest4j:opentest4j": 36565236,
     "repositories": 1485828590
@@ -50,13 +50,13 @@
     "org.hamcrest:hamcrest": -2067871445,
     "org.hamcrest:hamcrest-core": -1752676859,
     "org.jetbrains.kotlin:kotlin-stdlib": -1382137672,
-    "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm": 1958115898,
-    "org.jetbrains.kotlinx:kotlinx-serialization-json": 53903921,
-    "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm": -2114908889,
+    "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm": 740325267,
+    "org.jetbrains.kotlinx:kotlinx-serialization-json": -2009080203,
+    "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm": 1932535072,
     "org.jetbrains.pty4j:pty4j": 203549114,
     "org.jetbrains:annotations": 1361021425,
     "org.jspecify:jspecify": 664233727,
-    "org.mockito:mockito-core": -51578233,
+    "org.mockito:mockito-core": -351266624,
     "org.objenesis:objenesis": -1243511454,
     "org.opentest4j:opentest4j": -408028435,
     "org.ow2.asm:asm": 49325259,
@@ -194,21 +194,21 @@
     },
     "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm": {
       "shasums": {
-        "jar": "bcfddcac76159058ba0953af05938c17111d238cd41be7191874656454d62f1a"
+        "jar": "db2eb98f585a408970ce726af9dfbaccbdfe5df498ccd9dba9918d208974302d"
       },
-      "version": "1.12.0"
+      "version": "1.13.0"
     },
     "org.jetbrains.kotlinx:kotlinx-serialization-json": {
       "shasums": {
-        "jar": "8ba4a911b74e9e73b1af1bdc8bb98432d8ce421f378db535616e2efac4c9dcae"
+        "jar": "b40a0d893bb5bbaebbc57f20266cd74951fce088b8ad21c1e819b41973119a7d"
       },
-      "version": "1.12.0"
+      "version": "1.13.0"
     },
     "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm": {
       "shasums": {
-        "jar": "879eb73e46cb63253ab0fa7cca4448f5c96bca1a16ff377abcb71ebab60e0631"
+        "jar": "389b0dd9b4b952db889c160a2478b1cbe54680804f5315756108389dbe9df251"
       },
-      "version": "1.12.0"
+      "version": "1.13.0"
     },
     "org.jetbrains.pty4j:pty4j": {
       "shasums": {
@@ -230,9 +230,9 @@
     },
     "org.mockito:mockito-core": {
       "shasums": {
-        "jar": "97a1f835ad84075255aa37809e4379eff541273c02c6201cbad49bd5950932cd"
+        "jar": "46a226f2a021720a8fef4cf72e2a2b4029303f6306797443b1c028951305514c"
       },
-      "version": "5.24.0"
+      "version": "5.25.0"
     },
     "org.objenesis:objenesis": {
       "shasums": {
@@ -316,8 +316,7 @@
     ],
     "org.mockito:mockito-core": [
       "net.bytebuddy:byte-buddy",
-      "net.bytebuddy:byte-buddy-agent",
-      "org.objenesis:objenesis"
+      "net.bytebuddy:byte-buddy-agent"
     ]
   },
   "packages": {
