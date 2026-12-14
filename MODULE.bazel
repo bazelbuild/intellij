@@ -56,7 +56,7 @@ use_repo(python, "python_3_12", "python_versions")
 bazel_binaries = use_extension("@rules_bazel_integration_test//:extensions.bzl", "bazel_binaries")
 bazel_binaries.download(version = "7.7.1")
 bazel_binaries.download(version = "8.7.0")
-bazel_binaries.download(version = "9.2.0")
+bazel_binaries.download(version = "9.3.3")
 bazel_binaries.download(version = "last_green")
 use_repo(
     bazel_binaries,
@@ -64,7 +64,7 @@ use_repo(
     "bazel_binaries_bazelisk",
     "build_bazel_bazel_7_7_1",
     "build_bazel_bazel_8_7_0",
-    "build_bazel_bazel_9_2_0",
+    "build_bazel_bazel_9_3_3",
     "build_bazel_bazel_last_green",
 )
 
@@ -204,6 +204,6 @@ bazel_build_jars(
         "//third_party/bazel/jars:starlark_repl.patch",
         "//third_party/bazel/jars:execlog_parser.patch",
     ],
-    sha256 = "fd2382f6a84fc00df819b9e26c5435bf38338362c43b7e0834dbfc38cb8f850e",
-    tag = "9.2.0",
+    sha256 = "b59aedec9dec626c77794884f540a3a2c27896ed957c84812a89ca5a766261c8",
+    tag = "9.3.3",
 )
