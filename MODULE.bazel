@@ -11,7 +11,7 @@ bazel_dep(name = "rules_kotlin", version = "2.4.20")
 register_toolchains("//third_party/kotlin:toolchain")
 
 # required for aspect tests
-bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "rules_cc", version = "0.2.30")
 bazel_dep(name = "abseil-cpp", version = "20250814.2")
 
