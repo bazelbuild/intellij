@@ -2,7 +2,7 @@ bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "rules_java", version = "9.9.0")
 bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_proto", version = "7.1.0")
-bazel_dep(name = "protobuf", version = "36.2")
+bazel_dep(name = "protobuf", version = "37.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "rules_pkg", version = "1.4.0")
 bazel_dep(name = "rules_jvm_external", version = "7.2")
@@ -75,10 +75,10 @@ maven.install(
     artifacts = [
         "junit:junit:4.13.2",
         "org.opentest4j:opentest4j:1.3.0",
-        "org.mockito:mockito-core:5.24.0",
+        "org.mockito:mockito-core:5.25.0",
         "org.objenesis:objenesis:3.6",
-        "net.bytebuddy:byte-buddy:1.18.16-jdk5",
-        "net.bytebuddy:byte-buddy-agent:1.18.16-jdk5",
+        "net.bytebuddy:byte-buddy:1.18.17",
+        "net.bytebuddy:byte-buddy-agent:1.18.17",
         "com.google.flogger:flogger:0.9",
         "com.google.flogger:flogger-system-backend:0.9",
         "com.googlecode.java-diff-utils:diffutils:1.3.0",
@@ -89,8 +89,8 @@ maven.install(
         "com.google.auto.value:auto-value-annotations:1.11.1",
         "com.google.auto.value:auto-value:1.11.1",
         "com.google.code.findbugs:jsr305:3.0.2",
-        "com.google.code.gson:gson:2.14.0",
-        "com.google.errorprone:error_prone_annotations:2.51.0",
+        "com.google.code.gson:gson:2.15.0",
+        "com.google.errorprone:error_prone_annotations:2.53.0",
         "com.google.guava:guava:33.7.2-jre",  # changed to jre
         "com.google.truth:truth:1.4.5",
         "com.google.j2objc:j2objc-annotations:3.1",
@@ -101,7 +101,7 @@ maven.install(
         "org.opentest4j:opentest4j:1.3.0",
         # Only required for the maintenance script, otherwise use the stdlib for the sdk
         "org.jetbrains.kotlin:kotlin-stdlib:2.2.21",
-        "org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0",
     ],
     fail_if_repin_required = True,
     generate_compat_repositories = True,
