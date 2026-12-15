@@ -1,18 +1,18 @@
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "rules_java", version = "9.9.0")
-bazel_dep(name = "rules_python", version = "2.3.4")
+bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "rules_proto", version = "7.1.0")
 bazel_dep(name = "protobuf", version = "36.2")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
-bazel_dep(name = "rules_pkg", version = "1.3.0")
+bazel_dep(name = "rules_pkg", version = "1.4.0")
 bazel_dep(name = "rules_jvm_external", version = "7.2")
 bazel_dep(name = "rules_kotlin", version = "2.4.20")
 
 register_toolchains("//third_party/kotlin:toolchain")
 
 # required for aspect tests
-bazel_dep(name = "rules_shell", version = "0.8.0")
-bazel_dep(name = "rules_cc", version = "0.2.22")
+bazel_dep(name = "rules_shell", version = "0.10.0")
+bazel_dep(name = "rules_cc", version = "0.2.30")
 bazel_dep(name = "abseil-cpp", version = "20250814.2")
 
 # dependency on the new aspect's sdk
@@ -56,7 +56,7 @@ use_repo(python, "python_3_12", "python_versions")
 bazel_binaries = use_extension("@rules_bazel_integration_test//:extensions.bzl", "bazel_binaries")
 bazel_binaries.download(version = "7.7.1")
 bazel_binaries.download(version = "8.7.0")
-bazel_binaries.download(version = "9.2.0")
+bazel_binaries.download(version = "9.3.3")
 bazel_binaries.download(version = "last_green")
 use_repo(
     bazel_binaries,
@@ -64,7 +64,7 @@ use_repo(
     "bazel_binaries_bazelisk",
     "build_bazel_bazel_7_7_1",
     "build_bazel_bazel_8_7_0",
-    "build_bazel_bazel_9_2_0",
+    "build_bazel_bazel_9_3_3",
     "build_bazel_bazel_last_green",
 )
 
@@ -204,6 +204,6 @@ bazel_build_jars(
         "//third_party/bazel/jars:starlark_repl.patch",
         "//third_party/bazel/jars:execlog_parser.patch",
     ],
-    sha256 = "fd2382f6a84fc00df819b9e26c5435bf38338362c43b7e0834dbfc38cb8f850e",
-    tag = "9.2.0",
+    sha256 = "b59aedec9dec626c77794884f540a3a2c27896ed957c84812a89ca5a766261c8",
+    tag = "9.3.3",
 )
