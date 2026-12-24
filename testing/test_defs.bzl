@@ -141,6 +141,7 @@ def intellij_unit_test_suite(
         srcs = srcs,
         test_package_root = test_package_root,
         class_rules = class_rules,
+        testonly = True,
     )
     tags = list(tags or [])
     lib_name = name + "_lib"
@@ -229,6 +230,7 @@ def intellij_integration_test_suite(
         test_package_root = test_package_root,
         class_rules = additional_class_rules,
         run_with = "com.google.idea.testing.IntellijIntegrationSuite",
+        testonly = True,
     )
 
     api_version_txt_name = name + "_api_version"
